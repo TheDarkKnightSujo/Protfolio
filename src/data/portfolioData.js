@@ -144,6 +144,7 @@ export const portfolioData = {
   secondaryProjects: [
     {
       id: "bloodboard",
+      featured: true,
       badge: "ETHGLOBAL MUMBAI TEAM PROJECT",
       icon: "bloodtype",
       title: "BloodBoard",
@@ -154,6 +155,7 @@ export const portfolioData = {
     },
     {
       id: "medivault",
+      featured: true,
       badge: "ANDROID APP",
       icon: "medical_services",
       title: "MediVault",

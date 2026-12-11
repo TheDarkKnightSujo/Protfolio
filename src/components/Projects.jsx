@@ -91,17 +91,19 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Secondary Projects 3-Column Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {secondaryProjects.map(({ id, badge, icon, title, description, tags, demoUrl, downloadUrl, link }) => (
-          <article key={id} className="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+        {secondaryProjects.map(({ id, featured, badge, icon, title, description, tags, demoUrl, downloadUrl, link }) => (
+          <article key={id} className={
+            "rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between " +
+            (featured ? "gap-7 p-7 sm:p-8 lg:col-span-3 lg:p-9" : "gap-5 p-6 lg:col-span-2")
+          }>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] text-brand-800 px-2 py-0.5 rounded bg-brand-50 border border-brand-200 font-medium">{badge}</span>
                 <span className="material-symbols-outlined text-slate-400 text-[18px]" aria-hidden="true">{icon}</span>
               </div>
-              <h3 className="font-display text-base font-bold text-slate-900">{title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{description}</p>
+              <h3 className={"font-display font-bold text-slate-900 " + (featured ? "text-xl sm:text-2xl" : "text-base")}>{title}</h3>
+              <p className={"text-slate-600 leading-relaxed " + (featured ? "text-sm sm:text-base" : "text-xs")}>{description}</p>
             </div>
             <div className="flex flex-col gap-2.5">
               <div className="flex flex-wrap gap-1.5">
