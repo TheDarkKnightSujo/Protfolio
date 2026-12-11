@@ -22,9 +22,9 @@ export const portfolioData = {
   },
   stats: [
     {
-      label: "CURRENT CGPA",
-      value: "9.69",
-      subtext: "Top-tier academic track"
+      label: "AVERAGE CGPA",
+      value: "9.705",
+      subtext: "K.J. Somaiya School of Engineering"
     },
     {
       label: "DEGREE TIMELINE",
@@ -48,7 +48,7 @@ export const portfolioData = {
     quoteSubtext: "From spatial indexing queries at the datastore layer to rendering zero-jank interfaces on clients, my sweet spot is bridging raw logic and real utility.",
     paragraphs: [
       "I am a Computer Engineering student who looks at software through an architectural lens. Rather than treating code as disconnected scripts, I focus on the cohesion between frontend components, high-throughput microservices, distributed persistence layers, and specialized machine learning pipelines.",
-      "My work spans full-stack web and mobile development, asynchronous REST/cron systems, database schema architecture (PostgreSQL, PostGIS, MySQL), and deploying purpose-tuned LLMs for cognitive verification tasks. Whether optimizing multi-room allocation logic during my internship at Yotta or calculating dynamic battery degradation curves for EV routes, I focus on building reliable software with mathematical grounding."
+      "My recent work includes using weather and spatial data to plan EV routes, building a testnet escrow workflow for blood inventory reservations, and using OCR to track lab results in an Android app. At Yotta, I built a full-stack system for booking meeting rooms across multiple locations."
     ],
     philosophy: [
       {
@@ -80,17 +80,17 @@ export const portfolioData = {
       location: "Mumbai, India",
       period: "June 2025 – July 2025",
       isCurrent: false,
-      description: "Developed a comprehensive, enterprise full-stack Meeting Room Booking System engineered to manage high-volume corporate room reservations, recurring series meetings, real-time participant availability, automated minutes capture, and multi-location asset governance.",
-      tags: ["React.js", "Axios", "Node.js", "Express.js", "Sequelize", "MySQL", "JWT"],
+      description: "Built a full-stack Meeting Room Booking System for recurring meetings, participant management, and meeting minutes across multiple rooms and locations. Implemented authentication, admin-protected routes, and a dashboard with a timeline view.",
+      tags: ["React.js", "Axios", "Node.js", "Express.js", "Sequelize", "MySQL", "JWT", "bcrypt"],
       projectLink: "https://github.com/TheDarkKnightSujo/MeetingRoomBookingSystem"
     },
     {
       company: "SWDC KJSSE",
-      role: "AI/ML, MERN & QA ENGINEER",
-      location: "Online / Mumbai",
+      role: "AI/ML, MERN DEVELOPMENT & SOFTWARE TESTING",
+      location: "Remote",
       period: "October 2025 – June 2026",
-      isCurrent: true,
-      description: "Engineering full-stack MERN workflows, evaluating AI/ML models, and conducting comprehensive software testing protocols for internal institutional software suites across student and administrative infrastructure.",
+      isCurrent: false,
+      description: "Contributed to MERN development, AI/ML work, and software testing at K.J. Somaiya School of Engineering.",
       tags: ["React", "Node.js", "Express", "MongoDB", "Python", "Model QA"],
       projectLink: null
     }
@@ -102,7 +102,8 @@ export const portfolioData = {
     badge: "FLAGSHIP",
     buildStatus: "BUILD_STABLE // 2025",
     description: "An end-to-end intelligent electric vehicle route planning and station reliability web application designed to solve charger unreliability, queue latency, and degraded charging performance for long-distance EV travel across India.",
-    repoUrl: "https://github.com/TheDarkKnightSujo",
+    repoUrl: "https://github.com/TheDarkKnightSujo/EVrify",
+    demoUrl: "https://e-vrify.vercel.app",
     corridor: "NH48 (MUMBAI → PUNE → GOA)",
     state: "VERIFIED_RELIABLE",
     pillars: [
@@ -122,7 +123,7 @@ export const portfolioData = {
         number: "3",
         title: "AI Reliability",
         icon: "psychology",
-        desc: "Automated multi-source scraper feeding community reviews into Groq API / LLaMA 3 scheduled via GitHub Actions Cron for sentiment scoring."
+        desc: "A scheduled GitHub Actions pipeline uses Groq and LLaMA 3 to turn reviews from more than seven platforms into recency-weighted charger reliability scores."
       },
       {
         number: "4",
@@ -138,9 +139,28 @@ export const portfolioData = {
         desc: "Real-time corridor trip updates, station reviews, image uploads, and authenticated profiles powered by Firebase Auth, Cloudinary CDN, and FastAPI asynchronous handlers."
       }
     ],
-    tech: ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "PostGIS", "Redis", "Groq LLaMA 3", "Gemini Vision"]
+    tech: ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "PostGIS", "Redis", "Groq LLaMA 3", "Gemini Vision", "OpenRouteService", "Tailwind CSS"]
   },
   secondaryProjects: [
+    {
+      id: "bloodboard",
+      badge: "ETHGLOBAL MUMBAI TEAM PROJECT",
+      icon: "bloodtype",
+      title: "BloodBoard",
+      description: "Co-developed a testnet app for finding and reserving blood and platelet inventory by blood group, component, and location. Built role-based blood bank workflows, Solidity escrow for inventory holds and refunds, and a PostgreSQL transaction index with an archival RPC fallback.",
+      tags: ["Next.js", "TypeScript", "PostgreSQL", "Solidity", "Ethereum Sepolia", "Arkiv Rabdi", "MetaMask"],
+      demoUrl: "https://bloodboard-demo.vercel.app",
+      link: "https://github.com/TheDarkKnightSujo/BloodBoard"
+    },
+    {
+      id: "medivault",
+      badge: "ANDROID APP",
+      icon: "medical_services",
+      title: "MediVault",
+      description: "Built an Android app that extracts lab results from PDFs and photos with OCR, charts biomarker trends, and supports role-based sharing with families and clinicians plus encrypted Google Drive backups.",
+      tags: ["React Native", "Expo", "Firebase Auth", "Node.js", "Express.js", "PostgreSQL", "Render"],
+      downloadUrl: "https://drive.google.com/file/d/1gqs16ZPGIPSlRcqVUHpRB4lpUKIEScAg/view?usp=sharing"
+    },
     {
       id: "civilsetu",
       badge: "SIH PROJECT",
@@ -180,17 +200,17 @@ export const portfolioData = {
     {
       category: "Programming",
       icon: "code",
-      skills: ["Python", "JavaScript", "C++", "Java", "C", "HTML5 / CSS3"]
+      skills: ["Python", "JavaScript", "TypeScript", "Solidity", "C++", "Java", "C", "HTML5 / CSS3"]
     },
     {
       category: "Frontend",
       icon: "devices",
-      skills: ["React.js", "TypeScript", "Tailwind CSS", "Axios", "Responsive UI"]
+      skills: ["React.js", "Next.js", "React Native", "Expo", "Tailwind CSS", "Axios"]
     },
     {
       category: "Backend",
       icon: "dns",
-      skills: ["FastAPI", "Node.js", "Express.js", "RESTful APIs", "Cron Jobs"]
+      skills: ["FastAPI", "Node.js", "Express.js", "RESTful APIs", "JWT", "bcrypt", "Cron Jobs"]
     },
     {
       category: "Databases",
@@ -200,12 +220,12 @@ export const portfolioData = {
     {
       category: "AI / Machine Learning",
       icon: "smart_toy",
-      skills: ["Groq API", "LLaMA 3", "Gemini 1.5 Flash", "OpenRouteService", "Open-Meteo"]
+      skills: ["Groq API", "LLaMA 3", "Gemini 1.5 Flash", "OCR"]
     },
     {
       category: "Tools & Cloud",
       icon: "build",
-      skills: ["Git / GitHub", "Firebase Auth", "Cloudinary", "Postman", "GitHub Actions"]
+      skills: ["Git / GitHub", "GitHub Actions", "Firebase Auth", "Cloudinary", "Postman", "Vercel", "Render"]
     }
   ],
   certifications: [

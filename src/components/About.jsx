@@ -1,4 +1,5 @@
 import React from 'react';
+import { portfolioData } from '../data/portfolioData';
 
 export default function About() {
   return (
@@ -22,12 +23,9 @@ export default function About() {
         </div>
         {/* Narrative & Sequence */}
         <div className="lg:col-span-7 flex flex-col gap-5 text-sm lg:text-[15px] text-slate-600 leading-relaxed">
-          <p>
-            I am a Computer Engineering student who looks at software through an architectural lens. Rather than treating code as disconnected scripts, I focus on the cohesion between frontend components, high-throughput microservices, distributed persistence layers, and specialized machine learning pipelines.
-          </p>
-          <p>
-            My work spans full-stack web and mobile development, asynchronous REST/cron systems, database schema architecture (PostgreSQL, PostGIS, MySQL), and deploying purpose-tuned LLMs for cognitive verification tasks. Whether optimizing multi-room allocation logic during my internship at Yotta or calculating dynamic battery degradation curves for EV routes, I focus on building reliable software with mathematical grounding.
-          </p>
+          {portfolioData.about.paragraphs.map(paragraph => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           {/* Engineering Sequence Grid */}
           <div className="mt-2 p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm">
             <div className="font-mono text-[10px] text-slate-500 font-semibold uppercase tracking-widest mb-3">SYSTEM DESIGN PHILOSOPHY</div>

@@ -1,6 +1,8 @@
 import React from 'react';
+import { portfolioData } from '../data/portfolioData';
 
 export default function Projects() {
+  const { flagshipProject, secondaryProjects } = portfolioData;
   return (
     <section className="max-w-6xl mx-auto px-6 lg:px-12 py-16 flex flex-col gap-8" id="projects">
       <div className="flex flex-col gap-2">
@@ -21,10 +23,10 @@ export default function Projects() {
             <span className="px-2.5 py-1 rounded bg-brand-700 text-white font-mono text-[11px] font-semibold tracking-wider uppercase">FLAGSHIP</span>
             <span className="font-mono text-[11px] text-slate-500 font-medium">BUILD_STABLE // 2025</span>
           </div>
-          <a className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900 text-xs font-mono transition-all flex items-center gap-1.5" href="https://github.com/TheDarkKnightSujo" rel="noopener noreferrer" target="_blank">
-            <span>GitHub Repository</span>
-            <span className="material-symbols-outlined text-[15px]">north_east</span>
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a className="px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-mono transition-all" href={flagshipProject.demoUrl} rel="noopener noreferrer" target="_blank" aria-label="EVrify live demo">Live Demo</a>
+            <a className="px-4 py-2 rounded-lg bg-slate-100 border border-slate-200 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900 text-xs font-mono transition-all" href={flagshipProject.repoUrl} rel="noopener noreferrer" target="_blank" aria-label="EVrify GitHub repository">GitHub Repository</a>
+          </div>
         </div>
         {/* Description */}
         <div className="flex flex-col gap-2">
@@ -72,130 +74,51 @@ export default function Projects() {
         </div>
         {/* 5 Architectural Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-700 text-[18px]">explore</span>
-              <span className="font-display text-sm font-semibold text-slate-800">1. Spatial Routing</span>
+          {flagshipProject.pillars.map(({ number, title, icon, desc, colSpan }) => (
+            <div key={title} className={"p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2" + (colSpan === 2 ? " md:col-span-2" : "")}>
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-brand-700 text-[18px]" aria-hidden="true">{icon}</span>
+                <span className="font-display text-sm font-semibold text-slate-800">{number}. {title}</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Integrated OpenRouteService API with PostGIS spatial geometry queries in Neon PostgreSQL, cached through an Upstash Redis low-latency layer.
-            </p>
-          </div>
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-700 text-[18px]">battery_charging_full</span>
-              <span className="font-display text-sm font-semibold text-slate-800">2. Battery Intelligence</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Dynamic battery degradation curves modeling battery thermal loss based on live weather data fetched from Open-Meteo.
-            </p>
-          </div>
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-700 text-[18px]">psychology</span>
-              <span className="font-display text-sm font-semibold text-slate-800">3. AI Reliability</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Automated multi-source scraper feeding community reviews into Groq API / LLaMA 3 scheduled via GitHub Actions Cron for sentiment scoring.
-            </p>
-          </div>
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-700 text-[18px]">document_scanner</span>
-              <span className="font-display text-sm font-semibold text-slate-800">4. AI RC Verification</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Gemini 1.5 Flash Vision OCR parsing uploaded Indian Vehicle Registration Certificates to reliably assign verified EV owner badges.
-            </p>
-          </div>
-          <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2 md:col-span-2 lg:col-span-2">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-brand-700 text-[18px]">forum</span>
-              <span className="font-display text-sm font-semibold text-slate-800">5. Community &amp; Media Pipeline</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Real-time corridor trip updates, station reviews, image uploads, and authenticated profiles powered by Firebase Auth, Cloudinary CDN, and FastAPI asynchronous handlers.
-            </p>
-          </div>
+          ))}
         </div>
-        {/* Tech Badges */}
         <div className="flex flex-wrap gap-1.5 pt-1">
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">React</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">TypeScript</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">FastAPI</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">Python</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">PostgreSQL</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">PostGIS</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">Redis</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">Groq LLaMA 3</span>
-          <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">Gemini Vision</span>
+          {flagshipProject.tech.map(technology => (
+            <span key={technology} className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-700">{technology}</span>
+          ))}
         </div>
       </div>
 
       {/* Secondary Projects 3-Column Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {/* Secondary Project 1: CivilSetu */}
-        <div className="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-brand-800 px-2 py-0.5 rounded bg-brand-50 border border-brand-200 font-medium">SIH PROJECT</span>
-              <span className="material-symbols-outlined text-slate-400 text-[18px]">location_city</span>
+        {secondaryProjects.map(({ id, badge, icon, title, description, tags, demoUrl, downloadUrl, link }) => (
+          <article key={id} className="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] text-brand-800 px-2 py-0.5 rounded bg-brand-50 border border-brand-200 font-medium">{badge}</span>
+                <span className="material-symbols-outlined text-slate-400 text-[18px]" aria-hidden="true">{icon}</span>
+              </div>
+              <h3 className="font-display text-base font-bold text-slate-900">{title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{description}</p>
             </div>
-            <h4 className="font-display text-base font-bold text-slate-900">CivilSetu</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Crowdsourced Civic Issue Reporting and Resolution System enabling citizen engagement, geotagged complaints, and real-time municipal workflow response tracking.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Flask</span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Supabase</span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">REST API</span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">React Native</span>
-          </div>
-        </div>
-        {/* Secondary Project 2: Dynamic Tic-Tac-Toe */}
-        <div className="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-brand-800 px-2 py-0.5 rounded bg-brand-50 border border-brand-200 font-medium">PERSONAL PROJECT</span>
-              <span className="material-symbols-outlined text-slate-400 text-[18px]">grid_4x4</span>
+            <div className="flex flex-col gap-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                {tags.map(tag => (
+                  <span key={tag} className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">{tag}</span>
+                ))}
+              </div>
+              {(demoUrl || downloadUrl || link) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-mono text-[11px] font-medium text-brand-700">
+                  {demoUrl && <a className="hover:underline" href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label={title + " live demo"}>Live Demo ↗</a>}
+                  {downloadUrl && <a className="hover:underline" href={downloadUrl} target="_blank" rel="noopener noreferrer" aria-label={title + " Android download"}>Download Android App ↗</a>}
+                  {link && <a className="hover:underline" href={link} target="_blank" rel="noopener noreferrer" aria-label={title + " GitHub repository"}>View Repository ↗</a>}
+                </div>
+              )}
             </div>
-            <h4 className="font-display text-base font-bold text-slate-900">Dynamic Tic-Tac-Toe</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              A dynamic Tic-Tac-Toe web game built using React.js with customizable grid sizes and intelligent mathematical winner detection evaluating board invariants for arbitrary N-dimensions.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">React.js</span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Algorithms</span>
-            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Vite</span>
-          </div>
-        </div>
-        {/* Secondary Project 3: Meeting Room Booking System */}
-        <div className="p-6 rounded-xl bg-white border border-slate-200/90 shadow-sm hover:border-brand-300 hover:shadow-md transition-all flex flex-col justify-between gap-5">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-brand-800 px-2 py-0.5 rounded bg-brand-50 border border-brand-200 font-medium">YOTTA PROJECT</span>
-              <span className="material-symbols-outlined text-slate-400 text-[18px]">meeting_room</span>
-            </div>
-            <h4 className="font-display text-base font-bold text-slate-900">Meeting Room System</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Full-stack meeting room management and reservation suite supporting JWT authentication, recurring schedules, multi-location resource allocation, and timeline calendars.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2.5">
-            <div className="flex flex-wrap gap-1.5">
-              <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Node.js</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Express</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">MySQL</span>
-              <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-slate-600">Sequelize</span>
-            </div>
-            <a className="font-mono text-[11px] text-brand-700 hover:text-brand-900 font-medium flex items-center gap-1 mt-1" href="https://github.com/TheDarkKnightSujo/MeetingRoomBookingSystem" rel="noopener noreferrer" target="_blank">
-              <span>View Repository</span>
-              <span className="material-symbols-outlined text-[13px]">arrow_outward</span>
-            </a>
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   );
